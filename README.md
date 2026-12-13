@@ -1,389 +1,236 @@
-# ChronicOne 🩺
+<div align="center">
+
+# 🩺 ChronicOne
 
 ### Build consistency. Track progress. Recover with confidence.
 
-A personalized chronic-condition habit tracker that brings daily
-adherence, health measurements, mood, and progress into one place.
+A chronic condition habit and health tracker that brings daily routines, health records, mood and progress together in one place.
 
-[![Live
-Demo](https://img.shields.io/badge/Live%20Demo-Render-5B8DEF?style=for-the-badge)](https://chronicone-1.onrender.com)
-[![Backend](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-43853D?style=flat-square)](#tech-stack)
-[![Database](https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248?style=flat-square)](#tech-stack)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_App-2ea44f?style=for-the-badge)](https://chronicone.onrender.com)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Ananya622/ChronicOne)
 
-------------------------------------------------------------------------
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
 
-## Overview
+[Overview](#-overview) •
+[Features](#-features) •
+[How It Works](#-how-it-works) •
+[Tech Stack](#️-tech-stack) •
+[Getting Started](#-getting-started) •
+[Roadmap](#-roadmap)
 
-Managing a chronic condition often involves several recurring
-activities: following daily habits, recording health measurements, and
-understanding changes over time. ChronicOne brings these activities
-together in a single web application.
+</div>
 
-Users select the conditions and habits they want to track during
-onboarding. The application then presents a personalized tracking
-experience with daily check-ins, health records, mood logging, streak
-information, and a calendar view.
+---
 
-> **Note:** ChronicOne is a habit-tracking and record-keeping
-> application. It is not a diagnostic tool and does not replace
-> professional medical advice.
+## 📌 Overview
 
-## Key Features
+Living with a chronic condition often means juggling several daily routines, keeping track of health information and staying consistent over the long term.
 
-### Daily check-ins
+**ChronicOne** makes this simpler. Users choose their condition during onboarding, get a personalized dashboard, log daily habits, maintain health records and follow their consistency on a visual progress calendar.
 
--   Record progress for configured daily habits.
--   Calculate a daily adherence score.
--   Classify a day as **Full**, **Partial**, **Low**, or **Missed**
-    according to the check-in result.
--   Retrieve saved check-in history.
+---
 
-### Streak and recovery tracking
+## ✨ Features
 
--   View current and best streak information.
--   Track grace-day usage.
--   Apply relapse and recovery logic to streak progression.
--   Retrieve streak information through the backend API.
+| Feature | What it offers |
+|---|---|
+| 🔐 **Authentication** | Registration, login and profile management, secured with JWT |
+| 🧭 **Condition-Based Onboarding** | A habit and dashboard experience adapted to the selected condition and preferences |
+| 📊 **Personalized Dashboard** | Daily activities, habit completion and quick navigation in one view |
+| ✅ **Habit Tracking** | Medication, exercise, diet and more, with streaks and grace days |
+| 🗓️ **Progress Heatmap** | Calendar-style view that reveals patterns in daily consistency |
+| 📋 **Health Records** | Organized health measurements and biomarker readings |
+| 😊 **Mood & Notes** | Daily mood, wellness entries and personal notes |
+| ⚙️ **Profile & Preferences** | Account, reminder and display settings |
 
-### Health records
+### Flexible Habit Logging
 
-Record and review measurements such as: - Blood pressure - Body weight -
-Heart rate - Blood glucose - Peak flow - Joint pain - Sleep duration
+Progress is rarely all or nothing, so each habit can be recorded at one of four levels:
 
-The available tracking options are intended to adapt to the user's
-selected conditions.
+| Status | Meaning |
+|:---:|---|
+| 🟢 **FULL** | Habit completed |
+| 🟡 **PARTIAL** | Habit partially completed |
+| 🟠 **LOW** | Minimal completion |
+| 🔴 **MISSED** | Habit not completed |
 
-### Wellness and mood
+> **Grace days** support users when they miss a routine.
 
--   Record a daily mood value.
--   Retrieve mood history.
--   View wellness information alongside other tracking data.
+---
 
-### Personalized dashboard and calendar
+## 🔄 How It Works
 
--   Bring habit progress, streak information, health records, and mood
-    into one dashboard.
--   Review adherence over time using a calendar heatmap.
--   Navigate between calendar months and inspect daily details.
-
-### Profile, preferences, and themes
-
--   Edit display name, managed health conditions, tracked habits, and
-    account preferences in the **Profile** modal.
--   Configure daily, per-habit (`medication`, `exercise`, `diet`, and
-    tracked habits), and notification preference toggles in the
-    **Smart Reminders** modal.
--   Switch between Dark Luxe and Warm Porcelain Light themes (persisted
-    in MongoDB).
--   View progress-related achievements and milestones.
-
-> **Scope note:** Reminder settings (`reminderSettings`) and caregiver
-> sharing (`shareWithCaregiver`) are saved in MongoDB as user
-> preferences only; automated push/SMS/email reminder delivery and an
-> external caregiver portal are not implemented in this version.
-> Biomarker readings (including Blood Pressure in mmHg) accept single
-> numeric values (`40–300` for Blood Pressure). Calendar dates
-> (`YYYY-MM-DD`) are standardized on `Asia/Kolkata`.
-
-------------------------------------------------------------------------
-
-## Application Flow
-
-``` text
-Register / Login
-       |
-       v
-Select health conditions
-       |
-       v
-Choose habits and measurements
-       |
-       v
-Personalized dashboard
-       |
-       +-------------------+
-       |         |         |
-       v         v         v
-   Check-ins  Health     Mood
-       |      records   tracking
-       |         |         |
-       +---------+---------+
-                 |
-                 v
-         Streak calculation
-                 |
-                 v
-          Calendar & history
+```mermaid
+flowchart LR
+    A[Register / Log in] --> B[Select condition]
+    B --> C[Personalized dashboard]
+    C --> D[Log habits]
+    C --> E[Record health data and mood]
+    D --> F[Streaks and heatmap]
 ```
 
-------------------------------------------------------------------------
+## 📸 Screenshots
+Add your images to a screenshots/ folder, then delete this opening line and the closing marker below.
+
+| Dashboard | Habit Tracking |
+|:---:|:---:|
+| <img width="1918" height="901" alt="image" src="https://github.com/user-attachments/assets/5bb4b642-332c-409d-9fee-faae3bd7d7e9" />
+| <img width="1447" height="866" alt="image" src="https://github.com/user-attachments/assets/10f8279f-337c-4f3b-ad42-5fc28d0b48ef" />
+ |
+
+| Progress Calendar | Health Records |
+|:---:|:---:|
+| <img width="1912" height="902" alt="image" src="https://github.com/user-attachments/assets/3725cbbc-26cd-4da6-a124-2cad42b0bd63" />
+| <img width="1178" height="872" alt="image" src="https://github.com/user-attachments/assets/ff5aa64b-8def-40e0-9c49-135b04bc0386" />
+| <img width="1911" height="916" alt="image" src="https://github.com/user-attachments/assets/4d51dca8-8765-47fc-aa2d-b01279f13f3f" />
+
+ |
+
+| Login | Sign Up |
+|:---:|:---:|
+|<img width="842" height="790" alt="image" src="https://github.com/user-attachments/assets/65632469-c753-4b45-a65e-ef6c3d7c77ad" />
+| <img width="767" height="830" alt="image" src="https://github.com/user-attachments/assets/17d02da1-074f-46a0-9330-24ea301d356b" />
+|<img width="1197" height="796" alt="image" src="https://github.com/user-attachments/assets/da14f971-57cc-4d0a-94d8-5f556db324c5" />
+
+
+| Condition Selection | Mood Tracking |
+|:---:|:---:|
+| <img width="972" height="825" alt="image" src="https://github.com/user-attachments/assets/1e9649dc-481a-41cf-88de-99df43273428" />
+| <img width="950" height="693" alt="image" src="https://github.com/user-attachments/assets/f94de69a-fa64-416e-b034-edc9afde851e" />
+|<img width="657" height="260" alt="image" src="https://github.com/user-attachments/assets/f1b38851-b88b-4ad7-9d39-1920d55f7a36" />
+
+
+| Profile |
+|:---:|
+| <img width="1565" height="882" alt="image" src="https://github.com/user-attachments/assets/6b5a47e9-2ae7-4182-9b32-f88fba574f3b" />
+|<img width="1270" height="873" alt="image" src="https://github.com/user-attachments/assets/ea487aa1-7bdd-4ba1-a394-76bedef2cf61" />
+
 
 
 ---
-## Application Screenshots
 
-The screenshots below are retained from the previous README to preserve the original project walkthrough.
-
-> **Image-link note:** The original screenshots use temporary signed GitHub attachment URLs. If an image does not load on GitHub, upload that same existing image into a repository `screenshots/` folder and replace only its URL with a relative path. You do not need to retake the screenshots.
-
-### ChronicOne Login Page
-
-<img width="1535" height="727" alt="Screenshot 2026-11-02 070501" src="https://github.com/user-attachments/assets/9f957a0e-ef35-4c05-8ba9-29ee2c64b9fb" />
-<img width="1112" height="650" alt="Screenshot 2026-11-02 071232" src="https://github.com/user-attachments/assets/dc037ad0-1fa3-4fd8-82db-ee1c3c6c38f0" />
-
-
-
-### ChronicOne Sign Up Page
-
-<img width="1535" height="718" alt="Screenshot 2026-11-02 070519" src="https://github.com/user-attachments/assets/ae6b9d01-8b9f-46ac-90e3-3cc3360dc708" />
-
-
-### Health Conditions Selection
-
-<img width="1173" height="713" alt="Screenshot 2026-11-02 070549" src="https://github.com/user-attachments/assets/7b24f3c2-0c1f-484a-8ee5-23de7662381f" />
-
-
-### Personalized Onboarding
-
-<img width="1130" height="681" alt="Screenshot 2026-11-02 070615" src="https://github.com/user-attachments/assets/0afa9089-7bc7-4791-91f3-ca433433462f" />
-
-
-### ChronicOne Dashboard
-
-<img width="1533" height="730" alt="Screenshot 2026-11-02 070837" src="https://github.com/user-attachments/assets/848a6ae9-9339-497a-9dcd-456711828090" />
-
-
-### Health Tracking
-
-<img width="1010" height="697" alt="Screenshot 2026-11-02 070855" src="https://github.com/user-attachments/assets/96caf13d-c035-4b1c-9f1a-603830642138" />
-
-
-### Condition Based Tracking
-
-<img width="1533" height="611" alt="Screenshot 2026-11-02 070924" src="https://github.com/user-attachments/assets/5951f365-15e4-470b-8ba5-df83316e790a" />
-
-
-### Progress Calendar
-
-<img width="1535" height="726" alt="Screenshot 2026-11-02 070958" src="https://github.com/user-attachments/assets/e5f343b5-33e5-4bab-a75a-1c9ff13dc201" />
-
-
-### Daily Details
-
-<img width="1140" height="717" alt="Screenshot 2026-11-02 071020" src="https://github.com/user-attachments/assets/79dc6f68-9a9b-41d3-9e1b-63b6722b80ab" />
-
-
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technologies |
 |---|---|
-| **Frontend (Primary)** | React 18, React DOM, React Router, Vite, Lucide React, CSS3 (`fe/`) |
-| **Legacy Frontend (Preserved)** | Vanilla HTML5, CSS3, JavaScript (`ce1/`) |
-| **Backend** | Node.js, Express.js (`ce2/`) |
-| **Database** | MongoDB Atlas, Mongoose |
-| **Authentication** | JWT-based authentication with `HttpOnly` cookie (`chronicone_token`), Bearer-token support, and same-origin CSRF origin checks |
-| **API Testing** | Postman |
-| **Deployment** | Render |
-| **Version Control** | Git and GitHub |
+| **Frontend** | React.js, Vite, HTML, CSS, JavaScript |
+| **Backend** | Node.js, Express.js |
+| **Database** | MongoDB Atlas with Mongoose |
+| **Authentication** | JSON Web Tokens (JWT) |
+| **Hosting** | Render |
+| **Version Control** | Git, GitHub |
 
-The React frontend (`fe/`) is built to `fe/dist/` and served by the Express backend (`ce2/server.js`), communicating via same-origin REST API endpoints (`/api/*`). User profiles and tracking records are persisted in MongoDB Atlas with zero `localStorage` or `sessionStorage` usage in the client.
+### Architecture
 
-------------------------------------------------------------------------
+```mermaid
+flowchart LR
+    UI[React Frontend] <-->|REST API| API[Express.js Server]
+    API <-->|Mongoose| DB[(MongoDB Atlas)]
+```
 
-## Live Application
+JWT-based authentication protects user-specific resources.
 
-**Live URL:** <https://chronicone-1.onrender.com>
+---
 
-The deployed application is hosted on Render and connects to MongoDB
-Atlas.
+## 🚀 Getting Started
 
-------------------------------------------------------------------------
+### Prerequisites
 
-## API Overview
+- Node.js and npm
+- Git
+- A MongoDB Atlas account or MongoDB connection string
 
-All protected endpoints require authentication. In Postman, use the
-latest token returned by login in **Authorization → Bearer Token**, or
-use the `chronicone_token` cookie where cookie authentication is being
-tested.
-
-  Method    Endpoint                     Purpose
-  --------- ---------------------------- -------------------------------------------
-  `GET`     `/api/health`                Check server and database health
-  `POST`    `/api/auth/register`         Create a user account
-  `POST`    `/api/auth/login`            Authenticate an existing user
-  `GET`     `/api/auth/me`               Retrieve the authenticated user's profile
-  `PATCH`   `/api/auth/profile`          Update profile preferences
-  `POST`    `/api/auth/logout`           End the authenticated session
-  `POST`    `/api/checkin`               Create or update a daily check-in
-  `GET`     `/api/checkin`               Retrieve check-in history
-  `GET`     `/api/checkin/today`         Retrieve today's check-in
-  `GET`     `/api/streak`                Retrieve calculated streak information
-  `POST`    `/api/health-records`        Create or update a health record
-  `GET`     `/api/health-records`        Retrieve health records
-  `POST`    `/api/wellness/mood`         Create or update a daily mood record
-  `GET`     `/api/wellness/mood`         Retrieve mood history
-  `GET`     `/api/wellness/mood/today`   Retrieve today's mood record
-
-The endpoint list above is a quick reference to the main routes. Refer
-to the backend route files for the complete route definitions and
-validation rules.
-
-### API test results recorded during live testing
-
-The following requests were manually tested against the deployed
-application during the current testing session:
-
-  Test                         Observed result
-  ---------------------------- -------------------------------------------------
-  `GET /api/health`            `200 OK`; healthy server and connected database
-  `POST /api/auth/register`    Registration succeeded
-  `POST /api/auth/login`       Login succeeded and returned a token
-  `GET /api/auth/me`           `200 OK`
-  `PATCH /api/auth/profile`    `200 OK`
-  `POST /api/checkin`          `201 Created`
-  `GET /api/checkin`           `200 OK`
-  `GET /api/streak`            `200 OK`
-  `POST /api/health-records`   `201 Created`
-  `GET /api/health-records`    `200 OK`
-  `POST /api/wellness/mood`    Request succeeded
-  `GET /api/wellness/mood`     Request succeeded
-
-These are the results observed in the manual test session, not a claim
-that every endpoint or every negative/security test has been tested.
-DELETE operations, cross-user isolation, and the full
-validation/security suite were not verified in that session.
-
-------------------------------------------------------------------------
-
-## Running Locally
-
-### 1. Clone the repository
+### Installation
 
 ```bash
+# Clone the repository
 git clone https://github.com/Ananya622/ChronicOne.git
 cd ChronicOne
+
+# Install backend dependencies
+npm install
+
+# Install frontend dependencies
+cd fe
+npm install
+cd ..
 ```
 
-### 2. Configure environment variables
+### Environment Variables
 
-Create a `.env` file inside the `ce2/` directory using `ce2/.env.example` as a template:
+Create a `.env` file where the server configuration expects it (root or backend directory):
 
-```bash
-cp ce2/.env.example ce2/.env
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+PORT=5000
 ```
 
-Set the required variables in `ce2/.env`:
+> ⚠️ Never commit your `.env` file to version control.
 
-- `PORT` (default `3000`)
-- `MONGODB_URI` (your MongoDB Atlas connection string)
-- `JWT_SECRET` (your JWT signing secret)
-- Optional: `NODE_ENV=development`, `APP_TIMEZONE=Asia/Kolkata`
-
-Use your own credentials. Never commit `.env` or publish database credentials, signing secrets, or session tokens.
-
-### 3. Production Build & Start (Single Server)
-
-From the **repository root**, install backend and frontend dependencies, build the React bundle (`fe/dist/`), and start the server:
+### Run Locally
 
 ```bash
-npm run build
+# Start the application (from the project root)
 npm start
+
+# Start the Vite development server, if running the frontend separately
+cd fe
+npm run dev
 ```
 
-Then open the application at:
+Then open the local URL shown in your terminal.
 
-```text
-http://localhost:3000
-```
+---
 
-### 4. Development Mode (Vite HMR + Express API)
-
-To run the backend API and Vite React dev server separately during development:
-
-- **Terminal 1 (Express backend on port `3000`):**
-  ```bash
-  npm run dev
-  ```
-- **Terminal 2 (React Vite dev server on port `5173` with `/api` proxy):**
-  ```bash
-  npm run dev:frontend
-  ```
-
-Open `http://localhost:5173` in your browser.
-
-------------------------------------------------------------------------
-
-## Repository Structure
-
-The repository is organized into three main application directories:
+## 📁 Project Structure
 
 ```text
 ChronicOne/
-├── ce1/                 # Original Vanilla HTML, CSS, and JavaScript frontend
-│   ├── css/             # Application stylesheets (reused by fe/)
-│   ├── js/              # Legacy Vanilla JS modules
-│   ├── index.html       # Legacy login and onboarding
-│   ├── dashboard.html   # Legacy dashboard
-│   └── calendar.html    # Legacy calendar heatmap
-│
-├── ce2/                 # Node.js, Express, and Mongoose backend
-│   ├── config/          # MongoDB Atlas connection
-│   ├── controllers/     # Request handling and business logic
-│   ├── middleware/      # JWT authentication middleware
-│   ├── models/          # Mongoose schemas (User, CheckIn, HealthRecord, MoodRecord)
-│   ├── routes/          # REST API route definitions
-│   ├── utils/           # Date utilities and streak engine
-│   ├── .env.example     # Environment variable template
-│   ├── package.json     # Backend dependencies and scripts
-│   └── server.js        # Express application entry point & SPA serving
-│
-├── fe/                  # React + Vite frontend
-│   ├── src/             # React pages, components, contexts, services, utils
-│   ├── index.html       # Vite HTML entry shell
-│   ├── package.json     # React and Vite dependencies
-│   └── vite.config.js   # Vite build and /api dev proxy configuration
-│
-├── RENDER_DEPLOYMENT.md # Render deployment guide
-├── API_DOCUMENTATION.md # API endpoint documentation
-├── README.md
-├── package.json         # Root build, start, and dev scripts
-└── .gitignore
+├── ce1/                  # Legacy frontend files
+├── ce2/                  # Backend application
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── server.js
+├── fe/                   # React + Vite frontend
+│   ├── public/
+│   ├── src/
+│   └── package.json
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
-------------------------------------------------------------------------
+---
 
-## Screenshots
+## 🔐 Security & Privacy
 
-Add current application screenshots to the repository and link them here
-using repository-relative paths. This keeps the README images stable
-instead of relying on temporary signed image URLs.
+- Protected resources require JWT authentication
+- Sensitive configuration is kept in environment variables
+- User-specific data is handled through the backend
+- Database credentials are not stored in the public repository
 
-Suggested screenshots: - Login and registration - Condition selection
-and onboarding - Personalized dashboard - Health tracking - Calendar and
-daily details
+---
 
-------------------------------------------------------------------------
+## 🔮 Roadmap
 
-## Important Notes
+- [ ] Automated medication and habit notifications
+- [ ] Deeper health analytics and progress insights
+- [ ] Additional visualizations and reports
+- [ ] Expanded personalization for more chronic conditions
+- [ ] Caregiver and healthcare provider collaboration
 
--   Use demonstration data when testing; do not enter real medical
-    information into a public demo account.
--   Keep MongoDB credentials and JWT secrets private.
--   A successful API response confirms that the tested request
-    succeeded; it does not establish clinical accuracy.
--   The application is intended for tracking and awareness, not medical
-    diagnosis or treatment decisions.
+---
 
-------------------------------------------------------------------------
+## ⚠️ Disclaimer
 
-## Future Improvements
+ChronicOne is intended for informational and organizational purposes only. It is not a medical diagnostic tool and does not replace professional medical advice, diagnosis or treatment.
 
--   Expand condition-specific tracking options.
--   Add more progress analytics and visualizations.
--   Extend achievements and engagement features.
--   Improve the range of wellness tracking options.
-
-------------------------------------------------------------------------
-
-**ChronicOne --- making everyday health routines easier to track,
-understand, and maintain.**
+⭐ If you find this project interesting, consider giving the repository a star!
