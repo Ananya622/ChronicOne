@@ -46,7 +46,9 @@ const userSchema = new mongoose.Schema(
     preferences: {
       reminderSettings: {
         enabled: { type: Boolean, default: true },
-        time: { type: String, default: '08:00' }
+        time: { type: String, default: '08:00' },
+        habitReminders: { type: mongoose.Schema.Types.Mixed, default: {} },
+        notificationPreferences: { type: mongoose.Schema.Types.Mixed, default: {} }
       },
       privacySettings: {
         shareWithCaregiver: { type: Boolean, default: false }
