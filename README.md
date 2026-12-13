@@ -66,10 +66,24 @@ selected conditions.
 -   Review adherence over time using a calendar heatmap.
 -   Navigate between calendar months and inspect daily details.
 
-### Themes and achievements
+### Profile, preferences, and themes
 
--   Choose between the available light and dark themes.
+-   Edit display name, managed health conditions, tracked habits, and
+    account preferences in the **Profile** modal.
+-   Configure daily, per-habit (`medication`, `exercise`, `diet`, and
+    tracked habits), and notification preference toggles in the
+    **Smart Reminders** modal.
+-   Switch between Dark Luxe and Warm Porcelain Light themes (persisted
+    in MongoDB).
 -   View progress-related achievements and milestones.
+
+> **Scope note:** Reminder settings (`reminderSettings`) and caregiver
+> sharing (`shareWithCaregiver`) are saved in MongoDB as user
+> preferences only; automated push/SMS/email reminder delivery and an
+> external caregiver portal are not implemented in this version.
+> Biomarker readings (including Blood Pressure in mmHg) accept single
+> numeric values (`40–300` for Blood Pressure). Calendar dates
+> (`YYYY-MM-DD`) are standardized on `Asia/Kolkata`.
 
 ------------------------------------------------------------------------
 
@@ -108,6 +122,9 @@ Personalized dashboard
 ---
 ## Application Screenshots
 
+The screenshots below are retained from the previous README to preserve the original project walkthrough.
+
+> **Image-link note:** The original screenshots use temporary signed GitHub attachment URLs. If an image does not load on GitHub, upload that same existing image into a repository `screenshots/` folder and replace only its URL with a relative path. You do not need to retake the screenshots.
 
 ### ChronicOne Login Page
 
@@ -158,30 +175,18 @@ Personalized dashboard
 
 ## Tech Stack
 
-  -----------------------------------------------------------------------
-  Layer                               Technologies
-  ----------------------------------- -----------------------------------
-  Frontend                            HTML5, CSS3, Vanilla JavaScript
+| Layer | Technologies |
+|---|---|
+| **Frontend (Primary)** | React 18, React DOM, React Router, Vite, Lucide React, CSS3 (`fe/`) |
+| **Legacy Frontend (Preserved)** | Vanilla HTML5, CSS3, JavaScript (`ce1/`) |
+| **Backend** | Node.js, Express.js (`ce2/`) |
+| **Database** | MongoDB Atlas, Mongoose |
+| **Authentication** | JWT-based authentication with `HttpOnly` cookie (`chronicone_token`), Bearer-token support, and same-origin CSRF origin checks |
+| **API Testing** | Postman |
+| **Deployment** | Render |
+| **Version Control** | Git and GitHub |
 
-  Backend                             Node.js, Express.js
-
-  Database                            MongoDB Atlas, Mongoose
-
-  Authentication                      JWT-based authentication with
-                                      HttpOnly cookie support and
-                                      Bearer-token support
-
-  API testing                         Postman
-
-  Deployment                          Render
-
-  Version control                     Git and GitHub
-  -----------------------------------------------------------------------
-
-The frontend communicates with the Express backend through REST API
-endpoints. User profiles and tracking records are persisted in MongoDB
-Atlas; the frontend uses an in-memory cache to display synchronized
-application data.
+The React frontend (`fe/`) is built to `fe/dist/` and served by the Express backend (`ce2/server.js`), communicating via same-origin REST API endpoints (`/api/*`). User profiles and tracking records are persisted in MongoDB Atlas with zero `localStorage` or `sessionStorage` usage in the client.
 
 ------------------------------------------------------------------------
 
@@ -254,77 +259,108 @@ validation/security suite were not verified in that session.
 
 ### 1. Clone the repository
 
-``` bash
+```bash
 git clone https://github.com/Ananya622/ChronicOne.git
 cd ChronicOne
 ```
 
-### 2. Install backend dependencies
+### 2. Configure environment variables
 
-``` bash
-cd backend
-npm install
+Create a `.env` file inside the `ce2/` directory using `ce2/.env.example` as a template:
+
+```bash
+cp ce2/.env.example ce2/.env
 ```
 
-### 3. Configure environment variables
+Set the required variables in `ce2/.env`:
 
-Create a `.env` file inside the `backend/` directory using the project's
-`.env.example` as a reference.
+- `PORT` (default `3000`)
+- `MONGODB_URI` (your MongoDB Atlas connection string)
+- `JWT_SECRET` (your JWT signing secret)
+- Optional: `NODE_ENV=development`, `APP_TIMEZONE=Asia/Kolkata`
 
-Configure the values required by the backend, including: - MongoDB
-connection URI - JWT signing secret - Port (if required) - Application
-timezone (`Asia/Kolkata` for Indian local-date handling)
+Use your own credentials. Never commit `.env` or publish database credentials, signing secrets, or session tokens.
 
-Use your own credentials. Do not commit `.env` or publish database
-credentials, signing secrets, or session tokens.
+### 3. Production Build & Start (Single Server)
 
-### 4. Start the backend
+From the **repository root**, install backend and frontend dependencies, build the React bundle (`fe/dist/`), and start the server:
 
-``` bash
-node server.js
+```bash
+npm run build
+npm start
 ```
 
-The server listens on the configured port. For the default local setup,
-open:
+Then open the application at:
 
-``` text
+```text
 http://localhost:3000
 ```
 
-If the backend package defines a start script, `npm start` can also be
-used from the `backend/` directory.
+### 4. Development Mode (Vite HMR + Express API)
+
+To run the backend API and Vite React dev server separately during development:
+
+- **Terminal 1 (Express backend on port `3000`):**
+  ```bash
+  npm run dev
+  ```
+- **Terminal 2 (React Vite dev server on port `5173` with `/api` proxy):**
+  ```bash
+  npm run dev:frontend
+  ```
+
+Open `http://localhost:5173` in your browser.
 
 ------------------------------------------------------------------------
 
 ## Repository Structure
 
-The repository is organized into separate frontend and backend
-directories.
+The repository is organized into three main application directories:
 
-``` text
+```text
 ChronicOne/
-├── backend/
-│   ├── config/          # Database connection
-│   ├── controllers/     # Request handling and application logic
-│   ├── middleware/      # Authentication and request middleware
-│   ├── models/          # MongoDB/Mongoose data models
+├── ce1/                 # Original Vanilla HTML, CSS, and JavaScript frontend
+│   ├── css/             # Application stylesheets (reused by fe/)
+│   ├── js/              # Legacy Vanilla JS modules
+│   ├── index.html       # Legacy login and onboarding
+│   ├── dashboard.html   # Legacy dashboard
+│   └── calendar.html    # Legacy calendar heatmap
+│
+├── ce2/                 # Node.js, Express, and Mongoose backend
+│   ├── config/          # MongoDB Atlas connection
+│   ├── controllers/     # Request handling and business logic
+│   ├── middleware/      # JWT authentication middleware
+│   ├── models/          # Mongoose schemas (User, CheckIn, HealthRecord, MoodRecord)
 │   ├── routes/          # REST API route definitions
-│   ├── utils/           # Shared utilities and streak engine
+│   ├── utils/           # Date utilities and streak engine
 │   ├── .env.example     # Environment variable template
-│   └── server.js        # Express application entry point
+│   ├── package.json     # Backend dependencies and scripts
+│   └── server.js        # Express application entry point & SPA serving
 │
-├── frontend/
-│   ├── css/             # Application styles
-│   ├── js/              # Frontend modules
-│   ├── index.html       # Login and registration
-│   ├── dashboard.html   # Main dashboard
-│   └── calendar.html    # Calendar and history
+├── fe/                  # React + Vite frontend
+│   ├── src/             # React pages, components, contexts, services, utils
+│   ├── index.html       # Vite HTML entry shell
+│   ├── package.json     # React and Vite dependencies
+│   └── vite.config.js   # Vite build and /api dev proxy configuration
 │
-├── postman/             # API testing collection (if present in checkout)
+├── RENDER_DEPLOYMENT.md # Render deployment guide
+├── API_DOCUMENTATION.md # API endpoint documentation
 ├── README.md
-├── package.json
-└── package-lock.json
+├── package.json         # Root build, start, and dev scripts
+└── .gitignore
 ```
+
+------------------------------------------------------------------------
+
+## Screenshots
+
+Add current application screenshots to the repository and link them here
+using repository-relative paths. This keeps the README images stable
+instead of relying on temporary signed image URLs.
+
+Suggested screenshots: - Login and registration - Condition selection
+and onboarding - Personalized dashboard - Health tracking - Calendar and
+daily details
 
 ------------------------------------------------------------------------
 

@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "ChronicOne - Chronic Condition Habit & Streak Tracker",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "npm --prefix backend run dev",
-    "build": "npm --prefix backend install",
-    "postinstall": "npm --prefix backend install"
+    "start": "node ce2/server.js",
+    "dev": "npm --prefix ce2 run dev",
+    "dev:frontend": "npm --prefix fe run dev",
+    "build": "npm --prefix ce2 install && npm --prefix fe install --include=dev && npm --prefix fe run build",
+    "postinstall": "npm --prefix ce2 install"
   }
 }
