@@ -75,7 +75,6 @@ flowchart LR
 ```
 
 ## 📸 Screenshots
-Add your images to a screenshots/ folder, then delete this opening line and the closing marker below.
 
 | Dashboard | Habit Tracking |
 |:---:|:---:|
