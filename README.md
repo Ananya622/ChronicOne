@@ -6,6 +6,10 @@
 
 A chronic condition habit and health tracker that brings daily routines, health records, mood and progress together in one place.
 
+We have also deployed FrontEnd and Backend seprately
+FrontEnd Link=>https://chronicone-2.onrender.com
+Backend Link=>https://chronicone-backend.onrender.com
+
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_App-2ea44f?style=for-the-badge)](https://chronicone.onrender.com)
 [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Ananya622/ChronicOne)
 
